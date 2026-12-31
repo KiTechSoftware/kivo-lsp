@@ -1,0 +1,17 @@
+[package]
+name = "kivo-lsp"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Language Server Protocol server for Kivo"
+license = "Apache-2.0"
+repository = "https://github.com/KiTechSoftware/kivo-lsp"
+
+[dependencies]
+kivo = { version = "0.1.0" }
+serde_json = "1"
+url = "2"
+
+[[bin]]
+name = "kivo-lsp"
+path = "src/main.rs"

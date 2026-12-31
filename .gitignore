@@ -1,0 +1,40 @@
+# ======================
+# Rust & Cargo
+# ======================
+debug/
+target/
+
+# Backup files from rustfmt
+**/*.rs.bk
+
+# MSVC PDB files
+*.pdb
+
+# Cargo mutants output
+**/mutants.out*/
+
+# ======================
+# IDEs & Editors
+# ======================
+.idea/
+.vscode/
+.DS_Store
+
+# ======================
+# GitHub Actions / CI
+# ======================
+dist/
+*.zip
+coverage/
+tmp/
+logs/
+
+# ======================
+# Environment variables
+# ======================
+.env/
+
+# ======================
+# Project-specific ignores
+# ======================
+.cw-fix.json

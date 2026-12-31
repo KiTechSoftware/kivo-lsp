@@ -1,0 +1,6 @@
+[registry]
+use = "cw" # Reference the registry by name (matches the key in [registries])
+section = "gitmoji"
+
+[registries.cw]
+url = "https://github.com/kitechsoftware/commit-wizard-registry.git" # URL to the registry repository

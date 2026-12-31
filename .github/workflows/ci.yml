@@ -1,0 +1,36 @@
+name: LSP qualification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }}, ${{ matrix.rust }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        rust: ["1.96.0", stable]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: rustfmt, clippy
+      - name: Check formatting
+        if: matrix.rust == '1.96.0' && matrix.os == 'ubuntu-latest'
+        run: cargo fmt -- --check --style-edition 2021
+      - name: Lint
+        # Preserve the existing source style during the Rust 2024 migration.
+        run: cargo clippy --locked --all-targets -- -D warnings -A clippy::collapsible_if
+      - name: Test
+        run: cargo test --locked --all-targets
+      - name: Verify package
+        if: matrix.rust == '1.96.0' && matrix.os == 'ubuntu-latest'
+        run: cargo package --locked
